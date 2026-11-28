@@ -17,12 +17,12 @@ import { ToastService } from './services/toast.service';
       <div class="topbar-actions">
         @if (installer.canInstall()) {
           <button type="button" class="btn btn-light" (click)="installer.install()">
-            Instalar app
+            Instalar
           </button>
         }
         @if (notifications.supported && notifications.permission() === 'default') {
           <button type="button" class="btn btn-accent" (click)="enableNotifications()">
-            Habilitar notificaciones
+            🔔 Activar
           </button>
         }
       </div>

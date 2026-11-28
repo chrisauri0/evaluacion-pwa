@@ -12,6 +12,9 @@ import { PostsService } from '../../services/posts.service';
       src="images/main-image.jpg"
       srcset="images/main-image-sm.jpg 480w, images/main-image.jpg 900w"
       sizes="100vw"
+      width="900"
+      height="200"
+      fetchpriority="high"
       alt="Campus de la UTEQ"
     />
 
@@ -35,7 +38,7 @@ import { PostsService } from '../../services/posts.service';
         <a class="card" [routerLink]="['/post', post.id]">
           <div class="card-media">
             @if (post.image) {
-              <img [src]="post.image" alt="" loading="lazy" (error)="hideImage($event)" />
+              <img [src]="post.image" alt="" loading="lazy" decoding="async" (error)="hideImage($event)" />
             }
             <h2 class="card-title">{{ post.title }}</h2>
             @if (post.pending) {

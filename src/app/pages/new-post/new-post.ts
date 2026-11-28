@@ -137,6 +137,10 @@ export class NewPostPage implements OnDestroy {
       this.error.set('Llena el título y la ubicación.');
       return;
     }
+    // Si la cámara sigue abierta al postear, se toma la foto automáticamente.
+    if (this.cameraOn() && !this.photo()) {
+      this.takePhoto();
+    }
     this.error.set('');
     this.saving.set(true);
     try {
